@@ -240,7 +240,7 @@ footer b{color:#e4f3f8}footer a{color:#9fc0cc}
 
 <script>
 {
-const WA='51946866424', KEY='cel-form-v1', VER='2026-12-15-3';
+const WA='51946866424', KEY='cel-form-v1', VER='2026-12-15-4';
 try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==VER&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,'1');location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}).catch(()=>{})}catch(e){}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&q=70&w='+(w||800);
@@ -450,7 +450,7 @@ $('#sendSheet').onclick=()=>{const b=$('#sendSheet');
  try{summary();
   for(let st=0;st<3;st++){const m=need(st);if(m.length){show(st);$('#e'+st).textContent='Antes de enviar completa: '+m.join(', ')+'.';$('#e'+st).scrollIntoView({block:'center'});return}}
   if(!Object.keys(S.mods).length){show(1);$('#e1').textContent='Marca al menos un módulo.';return}
-  b.disabled=true;b.textContent='Enviando…';say('');
+  b.disabled=true;b.textContent='Enviando…';say('Enviando tus respuestas, puede tardar unos 20 segundos. No cierres la página.');
   const body=JSON.stringify(row());
   const ok=()=>{S.f.enviado=new Date().toISOString();save();b.textContent='Respuestas enviadas ✓';$('#done').hidden=false;$('#done').scrollIntoView({block:'center'})};
   const fail=()=>{b.disabled=false;b.textContent='Reintentar envío';say('No se pudo enviar. Revisa tu conexión a internet y toca Reintentar envío.',1)};
