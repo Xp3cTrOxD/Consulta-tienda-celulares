@@ -177,7 +177,7 @@ footer b{color:#e4f3f8}footer a{color:#9fc0cc}
 <form id="f" novalidate>
 
 <section class="step" data-s="0">
-  <div class="head"><span class="n">Paso 1 de 4</span><h2>Tu negocio</h2><p>Datos básicos para entender el tamaño de tu tienda. Marca todas las opciones que apliquen. Puedes moverte entre los pasos libremente y completar luego.</p></div>
+  <div class="head"><span class="n">Paso 1 de 4</span><h2>Tu negocio</h2><p>Datos básicos para entender el tamaño de tu tienda. Marca todas las opciones que apliquen. Los campos con <em style="font-style:normal;color:#ff7fb0">*</em> y las preguntas marcadas son obligatorios para pasar al siguiente paso.</p></div>
   <div class="panel">
     <div class="grid2">
       <label class="f"><span>Nombre del negocio <em>*</em></span><input type="text" data-k="negocio" autocomplete="organization"></label>
@@ -205,6 +205,7 @@ footer b{color:#e4f3f8}footer a{color:#9fc0cc}
   <div class="callout"><span>¿Más fácil con un audio de WhatsApp? Grábalo y envíalo, también vale.</span><a class="btn wa" id="waAudio" href="https://wa.me/51946866424" target="_blank" rel="noopener">Enviar un audio</a></div>
   <div class="panel" id="voices"></div>
   <div class="panel"><div id="q2"></div></div>
+  <p class="err" id="e2"></p>
   <div class="nav"><button type="button" class="btn ghost" data-prev>Atrás</button><button type="button" class="btn" data-next>Ver resumen</button></div>
 </section>
 
@@ -232,6 +233,8 @@ footer b{color:#e4f3f8}footer a{color:#9fc0cc}
 const WA='51946866424', KEY='cel-form-v1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&q=70&w='+(w||800);
+const FREE=location.hash=='#vista';
+const REQ0=['tiendas','personal','tecnicos','vende','ventasdia','control','comprob','pagos'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- mock-ups ---------- */
@@ -297,7 +300,7 @@ const Q2=[
  {k:'horario',t:'¿A qué hora prefieres que te llamemos?',m:1,o:['Mañana','Tarde','Noche']}
 ];
 const VOICES=[
- {k:'historia',t:'¿Cómo funciona tu negocio?',p:'Ej. Tengo 2 tiendas en el centro, vendo accesorios y equipos, y en una de ellas hacemos reparaciones. Compro a mayoristas cada semana…'},
+ {k:'historia',t:'¿Cómo funciona tu negocio? *',p:'Ej. Tengo 2 tiendas en el centro, vendo accesorios y equipos, y en una de ellas hacemos reparaciones. Compro a mayoristas cada semana…'},
  {k:'problema',t:'¿Qué te gustaría controlar mejor y por qué?',p:'Ej. Quiero saber cuánto vendió cada tienda y que el técnico no use repuestos sin registrar…'},
  {k:'celular',t:'¿Qué te gustaría ver en tu celular cada día?',p:'Ej. Las ventas del día por tienda, qué se está acabando y qué equipos están listos para entregar…'}
 ];
@@ -311,7 +314,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 $('#heroL').innerHTML=mock('kpi',{k:[['Ventas hoy','S/ 2,480'],['Ganancia','S/ 760'],['Reparaciones','7']],b:[40,62,35,70,52,78,95]},'Panel · todas las tiendas')+mock('tabla',{c:['Producto','T1','T2','Estado'],r:[['Cargador 20W','24','8','OK'],['Case iPhone 15','3','0','Reponer']]},'Stock');
 $('#heroP').innerHTML=mock('pos',{p:[['Cargador','35'],['Mica','15'],['Cable','12'],['Case','25'],['Audíf.','59'],['Redmi','799']],t:'62.00',k:'Cobrar'},'Caja');
 
-const chipQ=q=>`<div class="q"><p>${q.t} ${q.s?`<small>${q.s}</small>`:''}${q.m?' <small>(puedes marcar varias)</small>':''}</p><div class="chips" data-k="${q.k}" data-m="${q.m||0}">${q.o.map(o=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(o)}">${o}</button>`).join('')}</div></div>`;
+const chipQ=q=>`<div class="q"><p>${q.t}${REQ0.includes(q.k)||['dolor','inicio'].includes(q.k)?' <em style="font-style:normal;color:var(--acc2)">*</em>':''} ${q.s?`<small>${q.s}</small>`:''}${q.m?' <small>(puedes marcar varias)</small>':''}</p><div class="chips" data-k="${q.k}" data-m="${q.m||0}">${q.o.map(o=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(o)}">${o}</button>`).join('')}</div></div>`;
 $('#q0').innerHTML=Q0.map(chipQ).join('')+`<div class="q"><label class="f">Si usas otro sistema, ¿cuál?<input type="text" data-k="sistema"></label></div>`;
 $('#q2').innerHTML=Q2.map(chipQ).join('');
 $('#voices').innerHTML=VOICES.map(v=>`<div class="q voice"><label class="f" for="v_${v.k}">${v.t}</label><textarea id="v_${v.k}" data-k="${v.k}" placeholder="${esc(v.p)}"></textarea><button type="button" class="mic" data-t="v_${v.k}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2Z"/></svg><span>Hablar</span></button></div>`).join('')+`<p class="hint m1">Toca <b>Hablar</b>, cuenta con calma y toca de nuevo para terminar. Luego puedes corregir el texto.</p><p class="hint m2">En este navegador no se puede dictar. Escribe aquí o envíanos un audio por WhatsApp.</p>`;
@@ -354,22 +357,26 @@ $('#f').addEventListener('click',e=>{
 $('#mods').addEventListener('change',e=>{const el=e.target.closest('.mod');if(!el)return;const st=S.mods[el.dataset.id];if(!st)return;
  st.feats=[...el.querySelectorAll('.feats input:checked')].map(x=>+x.dataset.i);save()});
 
-function valid(n){
- if(n>=1){const miss=[['negocio','el nombre del negocio'],['nombre','tu nombre'],['whatsapp','tu WhatsApp']].filter(([k])=>!(S.f[k]||'').trim());
-  if(miss.length){show(0);$('#e0').textContent='Falta '+miss.map(x=>x[1]).join(', ')+'.';return false}$('#e0').textContent=''}
- if(n>=2){if(!Object.keys(S.mods).length){show(1);$('#e1').textContent='Marca al menos un módulo.';return false}$('#e1').textContent=''}
+function need(n){const f=S.f,has=k=>[].concat(f[k]||[]).filter(x=>String(x).trim()).length>0,m=[];
+ if(n==0){[['negocio','nombre del negocio'],['nombre','tu nombre'],['whatsapp','tu WhatsApp']].forEach(([k,l])=>{if(!has(k))m.push(l)});
+  REQ0.forEach(k=>{if(!has(k))m.push('"'+Q0.find(q=>q.k==k).t+'"')})}
+ if(n==1&&!Object.keys(S.mods).length)m.push('marca al menos un módulo');
+ if(n==2){if((f.historia||'').trim().length<20&&!f.audio)m.push('cuéntanos cómo funciona tu negocio (o envíanos un audio)');if(!has('dolor'))m.push('"¿Qué es lo que más te complica hoy?"');if(!has('inicio'))m.push('"¿Cuándo te gustaría empezar?"')}
+ return m}
+function valid(n){if(FREE)return true;
+ for(let i=0;i<n;i++){const m=need(i);if(m.length){show(i);$('#e'+i).textContent='Para continuar completa: '+m.join(', ')+'.';$('#e'+i).scrollIntoView({block:'center'});return false}$('#e'+i).textContent=''}
  return true}
 function show(n){S.step=n;save();
  $$('section.step').forEach(s=>s.classList.toggle('on',+s.dataset.s==n));
  $$('#stepnav button').forEach((b,i)=>{b.toggleAttribute('aria-current',i==n);if(i==n)b.setAttribute('aria-current','step');b.classList.toggle('done',i<n)});
  $('#prog').style.width=((n+1)/STEPS.length*100)+'%';
  if(n==3)summary()}
-function goto(n){n=Math.max(0,Math.min(3,n));show(n);$('#form').scrollIntoView({block:'start'})}
+function goto(n){n=Math.max(0,Math.min(3,n));if(n>S.step&&!valid(n))return;show(n);$('#form').scrollIntoView({block:'start'})}
 $$('[data-next]').forEach(b=>b.onclick=()=>goto(S.step+1));
 $$('[data-prev]').forEach(b=>b.onclick=()=>goto(S.step-1));
 $('#stepnav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)goto(+b.dataset.go)};
 $('#go').onclick=e=>{e.preventDefault();goto(0)};
-$('#tour').onclick=e=>{e.preventDefault();goto(1)};
+$('#tour').onclick=e=>{e.preventDefault();if(FREE)goto(1);else{goto(0)}};
 
 /* ---------- summary ---------- */
 function summary(){
@@ -396,6 +403,7 @@ function summary(){
  return txt}
 $('#copy').onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('#okmsg').textContent='Respuestas copiadas. Pégalas en WhatsApp al +51 946 866 424.'}catch(e){const r=document.createRange();r.selectNodeContents($('#sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#okmsg').textContent='Texto seleccionado: cópialo con Ctrl+C o mantén presionado en el celular.'}};
 $('#waSend').addEventListener('click',()=>{summary();$('#okmsg').style.color='';$('#okmsg').textContent='Se abrió WhatsApp con tus respuestas. Solo falta tocar Enviar allí.'});
+$('#waAudio').addEventListener('click',()=>{S.f.audio=true;save()});
 $('#waAudio').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Julio, te envío un audio contándote sobre mi tienda de celulares'+(S.f.negocio?' ('+S.f.negocio+')':'')+'.');
 
 /* ---------- voice dictation ---------- */
@@ -426,7 +434,8 @@ $('#voices').addEventListener('click',e=>{const b=e.target.closest('.mic');if(!b
  try{rec.start();ui(true)}catch(err){fail()}
 });
 
-show(Math.min(S.step||0,3));
+{let st=Math.min(S.step||0,3);if(!FREE)while(st>0&&need(st-1).length)st--;show(st)}
+if(!FREE)$('#tour').style.display='none';
 }
 </script>
 </body>
