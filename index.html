@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema para tu tienda de celulares</title>
+<meta name="claude:search" content="Formulario de consulta en cuatro pasos para el dueño de una tienda de celulares y servicio técnico, con datos del negocio y sus redes sociales. Marca los módulos de un sistema a medida (punto de venta, facturación, compras, stock por tienda, servicio técnico, IMEI, comisiones, turnos, tienda online, panel de indicadores), cada uno con un mock-up de pantalla, y describe su negocio escribiendo o dictando por voz. Al final envía el resumen por WhatsApp. Parecido a un cuestionario de requerimientos para un ERP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f3f8);--card:light-dark(#fff,#0b3242);--line:light-dark(#b9dbe6,#1d4a5c);--soft:light-dark(#4a6773,#9fc0cc);--acc:#ff2e7e;--acc2:light-dark(#d4005c,#ff5c9a);--deep:#06222e;--ok:#0d8a6a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top{background:var(--deep);color:#e4f3f8}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
+.brand{font-family:"Space Grotesk";font-weight:700;font-size:18px}.brand span{color:var(--acc)}
+.top small{color:#9fc0cc}
+.hero{position:relative;background:#06222e center/cover no-repeat;color:#e4f3f8;padding:40px 0 64px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06222ef5 0%,#06222ee0 45%,#06222e80 100%)}
+.hero .tagl{display:inline-block;background:#ff2e7e;color:#fff;font-weight:600;font-size:14px;padding:5px 12px;border-radius:99px;margin-bottom:16px}
+.btn.ghost.light{color:#fff;border-color:#ffffff88}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.refs{background:var(--deep);padding:0 0 46px}
+.refs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.refs figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#0e3a4b center/cover}
+.refs figcaption{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,#06222ee6);color:#fff;font-weight:600;font-size:15px}
+.refs figcaption small{display:block;font-weight:400;color:#bfdbe5;font-size:13px}
+@media(max-width:860px){.refs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero p.lead{font-size:18px;color:#bfdbe5;margin:18px 0 24px;max-width:34em}
+.hero ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px;color:#d4ebf2}
+.hero li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.wa{background:#1faa59}
+.scene{position:relative;padding:0 60px 30px 0}
+.laptop{background:#0e3a4b;border-radius:14px 14px 4px 4px;padding:10px;box-shadow:0 30px 60px #0008}
+.laptop .mk{min-height:250px}
+.base{height:14px;background:linear-gradient(#a9c6d0,#6c8c98);border-radius:0 0 18px 18px;margin:0 -24px}
+.phone{position:absolute;right:0;bottom:0;width:170px;background:#021219;border-radius:26px;padding:9px;box-shadow:0 24px 50px #000a;border:2px solid #24566a}
+.phone .mk{border-radius:18px;min-height:300px}
+.phone .tiles{grid-template-columns:1fr 1fr}
+/* steps */
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.steps .wrap{display:flex;gap:6px;padding-block:10px;overflow-x:auto}
+.steps button{flex:1 0 auto;display:flex;align-items:center;gap:8px;background:none;border:0;padding:8px 10px;border-radius:10px;cursor:pointer;color:var(--soft);font-weight:600;min-height:44px}
+.steps button b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;font-size:13px}
+.steps button[aria-current=step]{color:var(--ink);background:var(--card)}
+.steps button[aria-current=step] b{background:var(--acc);border-color:var(--acc);color:#fff}
+.steps button.done b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+main{padding:36px 0 80px}
+section.step{display:none}section.step.on{display:block}
+.head{position:relative;margin-bottom:26px;display:grid;gap:10px;align-content:end;min-height:230px;padding:clamp(20px,4vw,40px);border-radius:22px;overflow:hidden;color:#fff;background:#0e3a4b center/cover;isolation:isolate}
+.head::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06222ef0 0%,#06222eb3 55%,#06222e33 100%)}
+.head p{color:#d4ebf2;max-width:56ch}.head .n{font:700 15px "Space Grotesk";color:#ff7fb0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 20px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+label.f em{font-style:normal;color:var(--acc2)}
+input[type=text],input[type=tel],textarea{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px;font-weight:400}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--acc);outline:none}
+.q{margin-top:22px}.q>p{font-weight:600;margin-bottom:10px}.q>p small{font-weight:400;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;cursor:pointer;font-weight:500;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.err{color:var(--acc2);font-weight:600;min-height:1.5em;margin-top:10px}
+/* modules */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.mod{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.mod.ya{border-color:var(--acc)}.mod.luego{border-color:var(--soft);border-style:dashed}
+.mod{position:relative;transition:transform .2s,box-shadow .2s}.mod:hover{transform:translateY(-3px);box-shadow:0 14px 30px #06222e22}
+.mod .pic{position:relative;height:250px;background:#0e3a4b center/cover;overflow:hidden}
+.mod .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#06222e99)}
+.mod .pic .mk{position:absolute;z-index:1;right:14px;bottom:-6px;width:74%;max-height:178px;border-radius:10px 10px 0 0;box-shadow:0 12px 30px #0008;font-size:11px}
+.mod .pic .mk .mkb{padding:7px}
+.mod .badge{position:absolute;z-index:2;top:12px;left:12px;background:#fff;color:#06222e;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px;display:none}
+.mod.ya .badge{display:block;background:var(--acc);color:#fff}.mod.luego .badge{display:block}
+@media (prefers-reduced-motion:reduce){.mod{transition:none}.mod:hover{transform:none}}
+.mod .txt{padding:16px 18px 18px;display:grid;gap:10px;flex:1;align-content:start}
+.mod .txt p{color:var(--soft);font-size:15px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.pick button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;cursor:pointer;font-weight:600;font-size:14px}
+.pick button[aria-pressed=true].y{background:var(--acc);border-color:var(--acc);color:#fff}
+.pick button[aria-pressed=true].l{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.feats{display:none;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.mod.ya .feats,.mod.luego .feats{display:grid}
+.feats>span{font-size:14px;font-weight:600}
+.feats label{display:flex;gap:10px;align-items:center;font-size:15px;min-height:36px;cursor:pointer}
+.feats input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.count{position:sticky;bottom:12px;z-index:4;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--deep);color:#e4f3f8;border-radius:16px;padding:12px 12px 12px 20px;box-shadow:0 10px 30px #0004}
+.count b{color:var(--acc)}
+/* mockups */
+.mk{background:#fff;color:#16323d;font:12px/1.35 Inter,sans-serif;overflow:hidden}
+.mkbar{display:flex;align-items:center;gap:5px;background:#06222e;color:#e4f3f8;padding:6px 10px}
+.mkbar i{width:7px;height:7px;border-radius:50%;background:#ff2e7e}.mkbar i+i{background:#ffd23f}.mkbar i+i+i{background:#3ddc97}
+.mkbar b{margin-left:6px;font-weight:600}
+.mkb{padding:9px}
+.mk table{width:100%;border-collapse:collapse}
+.mk th{text-align:left;color:#6b8792;font-weight:600;padding:4px 5px;border-bottom:1px solid #dbe9ee;white-space:nowrap}
+.mk td{padding:5px;border-bottom:1px solid #eef4f6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.tag{display:inline-block;padding:1px 7px;border-radius:99px;background:#d6f5ea;color:#0b6e54;font-weight:600}
+.tag.w{background:#ffe0ec;color:#c0004f}.tag.n{background:#e6eef1;color:#47636e}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{background:#eef6f9;border-radius:7px;padding:7px 6px}
+.tile u{display:block;height:18px;border-radius:4px;background:#bfe0ea;margin-bottom:5px;text-decoration:none}
+.tile b{display:block;color:#c0004f}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;background:#ff2e7e;color:#fff;border-radius:7px;padding:7px 10px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kpis div{background:#eef6f9;border-radius:7px;padding:6px 8px;color:#6b8792}
+.kpis b{display:block;color:#06222e;font-size:15px;font-family:"Space Grotesk"}
+.bars{display:flex;align-items:end;gap:5px;height:70px;margin-top:10px;border-bottom:1px solid #dbe9ee}
+.bars i{flex:1;background:#7cc6dd;border-radius:3px 3px 0 0}.bars i:last-child{background:#ff2e7e}
+.hb{display:grid;gap:6px;margin-top:8px}.hb div{display:grid;grid-template-columns:52px 1fr 56px;gap:6px;align-items:center}
+.hb s{display:block;height:10px;border-radius:4px;background:#7cc6dd}
+.tk{display:grid;grid-template-columns:auto 1fr;gap:3px 10px}.tk dt{color:#6b8792}.tk dd{margin:0;font-weight:600}
+.st{display:flex;gap:4px;margin-top:9px}.st span{flex:1;text-align:center;padding:4px 2px;border-radius:5px;background:#eef4f6;color:#6b8792;font-size:11px}
+.st .d{background:#d6f5ea;color:#0b6e54}.st .a{background:#ff2e7e;color:#fff}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.shop div{border:1px solid #dbe9ee;border-radius:7px;padding:6px;text-align:center}
+.shop u{display:block;width:22px;height:38px;margin:2px auto 5px;border-radius:5px;background:#06222e;border:2px solid #7cc6dd}
+.shop b{display:block;color:#c0004f}.shop em{display:block;margin-top:4px;background:#06222e;color:#fff;border-radius:4px;font-style:normal;padding:2px}
+.cal td{text-align:center}.cal .m{background:#bfe0ea;font-weight:600}.cal .t{background:#ffd0e1;font-weight:600}
+/* voice */
+.voice{position:relative}
+.mic{display:none;align-items:center;gap:8px;margin-top:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc2);font-weight:600;cursor:pointer}
+.canmic .mic{display:inline-flex}
+.mic svg{width:18px;height:18px}
+.mic.rec{background:var(--acc);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #ff2e7e33}}
+@media (prefers-reduced-motion:reduce){.mic.rec{animation:none}.bar i{transition:none}}
+.hint{font-size:14px;color:var(--soft);margin-top:6px}
+.nomic .hint.m2{display:block}.hint.m2{display:none}
+.callout{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:light-dark(#fff0f6,#2a1424);border:1px solid #ff2e7e55;border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.sum{white-space:pre-wrap;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;max-height:520px;overflow:auto}
+.send{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.ok{color:var(--ok);font-weight:600;margin-top:10px;min-height:1.5em}
+footer{background:var(--deep);color:#9fc0cc;padding:26px 0;font-size:14px}
+footer b{color:#e4f3f8}footer a{color:#9fc0cc}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:520px}}
+@media(max-width:480px){.phone{width:130px}.phone .mk{min-height:230px}.scene{padding-right:40px}.steps button span{display:none}.steps button[aria-current=step] span{display:inline}.phone .tot span:first-child{display:none}.phone .tot{justify-content:center}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">Julio Ramírez <span>·</span> sistemas a medida</div><small>Consulta sin costo · 5 minutos</small></div></header>
+
+<div class="hero" id="hero"><div class="wrap">
+  <div>
+    <span class="tagl">Tiendas de celulares y servicio técnico</span>
+    <h1>Arma el sistema de tu tienda de celulares</h1>
+    <p class="lead">Marca lo que necesitas, cuéntanos cómo funciona tu negocio (escribiendo o hablando) y te preparamos una propuesta hecha a tu medida, para usar en la computadora y en el celular.</p>
+    <ul><li>Ventas, compras, stock por tienda y servicio técnico en un solo lugar</li><li>Boletas, facturas y notas internas</li><li>Tu tienda online y tus indicadores en el celular</li></ul>
+    <div class="cta"><a class="btn" href="#form" id="go">Empezar</a><a class="btn ghost light" href="#form" id="tour">Ver los módulos</a></div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="laptop" id="heroL"></div><div class="base"></div>
+    <div class="phone" id="heroP"></div>
+  </div>
+</div></div>
+
+<div class="refs"><div class="wrap" id="refs"></div></div>
+
+<nav class="steps" id="form" aria-label="Pasos"><div class="wrap" id="stepnav"></div><div class="bar"><i id="prog"></i></div></nav>
+
+<main><div class="wrap">
+<form id="f" novalidate>
+
+<section class="step" data-s="0">
+  <div class="head"><span class="n">Paso 1 de 4</span><h2>Tu negocio</h2><p>Datos básicos para entender el tamaño de tu tienda. Marca todas las opciones que apliquen. Puedes moverte entre los pasos libremente y completar luego.</p></div>
+  <div class="panel">
+    <div class="grid2">
+      <label class="f"><span>Nombre del negocio <em>*</em></span><input type="text" data-k="negocio" autocomplete="organization"></label>
+      <label class="f"><span>Tu nombre <em>*</em></span><input type="text" data-k="nombre" autocomplete="name"></label>
+      <label class="f"><span>WhatsApp <em>*</em></span><input type="tel" data-k="whatsapp" autocomplete="tel" placeholder="9xx xxx xxx"></label>
+      <label class="f">Distrito y ciudad<input type="text" data-k="ubicacion" placeholder="Ej. Cercado de Lima"></label>
+    </div>
+    <div id="q0"></div>
+  </div>
+  <div class="panel"><h3>Datos del negocio y redes sociales</h3><p class="hint" style="margin:6px 0 16px">Opcional, pero nos ayuda a conocer tu marca y cómo te encuentran tus clientes.</p><div class="grid2"><label class="f">RUC<input type="text" data-k="ruc" placeholder="20xxxxxxxxx"></label><label class="f">Razón social<input type="text" data-k="razon"></label><label class="f">Correo<input type="text" data-k="correo"></label><label class="f">Dirección de tu(s) tienda(s)<input type="text" data-k="direccion" placeholder="Ej. Jr. Paruro 1234, tienda 105"></label><label class="f">Horario de atención<input type="text" data-k="horario" placeholder="Ej. Lun a Sáb 9 a. m. a 8 p. m."></label><label class="f">¿Desde cuándo tienes el negocio?<input type="text" data-k="anios" placeholder="Ej. 2019"></label><label class="f">Facebook<input type="text" data-k="facebook" placeholder="Nombre de la página o enlace"></label><label class="f">Instagram<input type="text" data-k="instagram" placeholder="@tutienda"></label><label class="f">TikTok<input type="text" data-k="tiktok" placeholder="@tutienda"></label><label class="f">Página web (si tienes)<input type="text" data-k="web" placeholder="tutienda.pe"></label><label class="f">Google Maps<input type="text" data-k="maps" placeholder="Enlace de tu ubicación"></label><label class="f">Otras (Marketplace, Mercado Libre…)<input type="text" data-k="marketplace"></label></div></div>
+  <p class="err" id="e0"></p>
+  <div class="nav"><span></span><button type="button" class="btn" data-next>Siguiente: módulos</button></div>
+</section>
+
+<section class="step" data-s="1">
+  <div class="head"><span class="n">Paso 2 de 4</span><h2>¿Qué quieres controlar?</h2><p>Cada módulo muestra cómo se vería la pantalla. Marca <b>Lo necesito</b> o <b>Más adelante</b> y elige las funciones que te interesan.</p></div>
+  <div class="mods" id="mods"></div>
+  <div class="count"><span><b id="nY">0</b> módulos ahora · <b id="nL">0</b> más adelante</span><button type="button" class="btn" data-next>Siguiente</button></div>
+  <p class="err" id="e1"></p>
+  <div class="nav"><button type="button" class="btn ghost" data-prev>Atrás</button></div>
+</section>
+
+<section class="step" data-s="2">
+  <div class="head"><span class="n">Paso 3 de 4</span><h2>Cuéntanos de tu negocio</h2><p>Escribe como si nos lo contaras en persona. Si prefieres hablar, toca el micrófono y lo que digas se escribe solo.</p></div>
+  <div class="callout"><span>¿Más fácil con un audio de WhatsApp? Grábalo y envíalo, también vale.</span><a class="btn wa" id="waAudio" href="https://wa.me/51946866424" target="_blank" rel="noopener">Enviar un audio</a></div>
+  <div class="panel" id="voices"></div>
+  <div class="panel"><div id="q2"></div></div>
+  <div class="nav"><button type="button" class="btn ghost" data-prev>Atrás</button><button type="button" class="btn" data-next>Ver resumen</button></div>
+</section>
+
+<section class="step" data-s="3">
+  <div class="head"><span class="n">Paso 4 de 4</span><h2>Revisa y envía</h2><p>Esto es lo que nos vas a enviar. Con esta información te preparamos la propuesta y te escribimos por WhatsApp.</p></div>
+  <div class="panel">
+    <div class="sum" id="sum"></div>
+    <div class="send">
+      <a class="btn wa" id="waSend" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button type="button" class="btn ghost" id="copy">Copiar respuestas</button>
+    </div>
+    <p class="ok" id="okmsg"></p>
+    <p class="hint">Si WhatsApp no se abre, copia tus respuestas y pégalas en un chat al <b>+51 946 866 424</b>.</p>
+  </div>
+  <div class="nav"><button type="button" class="btn ghost" data-prev>Atrás</button></div>
+</section>
+
+</form>
+</div></main>
+
+<footer><div class="wrap"><b>Julio Ramírez</b> · +6 años en ventas online · Sistemas, web, apps y ERP para negocios · WhatsApp +51 946 866 424<br>Tus respuestas solo se usan para preparar tu propuesta. Fotos referenciales de <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</div></footer>
+
+<script>
+{
+const WA='51946866424', KEY='cel-form-v1';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&q=70&w='+(w||800);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- mock-ups ---------- */
+const bar=t=>`<div class="mkbar"><i></i><i></i><i></i><b>${t}</b></div>`;
+const tag=v=>{const w=/Reponer|Pendiente|Debe/.test(v),n=/Interna|stock|Seminuevo/.test(v);return /^(Aceptado|OK|Vendido|Pagado|Al día|Reponer|Interna|En stock|Pendiente|Debe)/.test(v)?`<span class="tag${w?' w':n?' n':''}">${v}</span>`:v};
+const MK={
+ tabla:d=>`<table><tr>${d.c.map(c=>`<th>${c}</th>`).join('')}</tr>${d.r.map(r=>`<tr>${r.map(v=>`<td>${tag(v)}</td>`).join('')}</tr>`).join('')}</table>`,
+ pos:d=>`<div class="tiles">${d.p.map(([n,p])=>`<div class="tile"><u></u>${n}<b>S/ ${p}</b></div>`).join('')}</div><div class="tot"><span>${d.k||'Cobrar · Yape'}</span><span>S/ ${d.t}</span></div>`,
+ kpi:d=>`<div class="kpis">${d.k.map(([l,v])=>`<div>${l}<b>${v}</b></div>`).join('')}</div>${d.b?`<div class="bars">${d.b.map(h=>`<i style="height:${h}%"></i>`).join('')}</div>`:''}${d.h?`<div class="hb">${d.h.map(([n,p,v])=>`<div><span>${n}</span><s style="width:${p}%"></s><b>${v}</b></div>`).join('')}</div>`:''}`,
+ ticket:d=>`<dl class="tk">${d.f.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><div class="st">${d.s.map((x,i)=>`<span class="${i<d.a?'d':i==d.a?'a':''}">${x}</span>`).join('')}</div>`,
+ shop:d=>`<div class="shop">${d.p.map(([n,p])=>`<div><u></u>${n}<b>S/ ${p}</b><em>Agregar</em></div>`).join('')}</div>`,
+ turnos:d=>`<table class="cal"><tr><th></th>${d.d.map(x=>`<th>${x}</th>`).join('')}</tr>${d.r.map(([n,...t])=>`<tr><td style="text-align:left">${n}</td>${t.map(x=>`<td class="${x=='M'?'m':x=='T'?'t':''}">${x}</td>`).join('')}</tr>`).join('')}</table>`
+};
+const mock=(t,d,title)=>`<div class="mk">${bar(title)}<div class="mkb">${MK[t](d)}</div></div>`;
+
+/* ---------- modules ---------- */
+const MODS=[
+ {id:'pos',img:'1647427017067-8f33ccbae493',n:'Punto de venta (caja)',d:'Vendes en segundos desde la PC o el celular: buscas o escaneas el producto, cobras con efectivo, Yape, Plin o tarjeta y emites el comprobante.',m:['pos',{p:[['Cargador 20W','35'],['Case iPhone 15','25'],['Mica vidrio','15'],['Audífonos BT','59'],['Cable tipo C','12'],['Redmi Note 14','799']],t:'75.00'},'Caja · Tienda 1'],
+  f:['Lector de código de barras','Venta de equipos con IMEI','Efectivo, Yape, Plin y tarjeta','Descuentos y precio por mayor','Apertura y cierre de caja','Ventas a crédito o separaciones','Impresión en ticketera']},
+ {id:'fact',img:'1634733988138-bf2c3a2a13fa',n:'Boletas, facturas y notas',d:'Comprobantes electrónicos válidos ante SUNAT desde el mismo punto de venta, más notas internas que no van a SUNAT.',m:['tabla',{c:['Comprobante','Cliente','Total','Estado'],r:[['B001-00231','Público general','S/ 75.00','Aceptado'],['F001-00048','Distribuidora SAC','S/ 1,240.00','Aceptado'],['NV-00112','Carlos R.','S/ 35.00','Interna']]},'Comprobantes'],
+  f:['Boleta electrónica','Factura electrónica','Notas de crédito y débito','Nota de venta interna','Guía de remisión','Datos automáticos por RUC o DNI','Envío del PDF por WhatsApp o correo']},
+ {id:'compras',img:'1677145503755-5a8c581671fe',n:'Compras y proveedores',d:'Registras cada compra con el proveedor, las cantidades y el costo. El stock sube solo y sabes cuánto le debes a cada uno.',m:['tabla',{c:['Proveedor','Producto','Cant.','Costo'],r:[['Mayorista Centro','Cargador 20W','50','S/ 14.50'],['Import Cell','Pantalla A54','10','S/ 180.00'],['Tech Accesorios','Mica vidrio','200','S/ 1.80']]},'Compras · diciembre'],
+  f:['Órdenes de compra','Costo por producto','Historial de precios por proveedor','Cuentas por pagar a proveedores','Compra de repuestos para servicio técnico','Compra de equipos usados a clientes','Costos de importación o flete']},
+ {id:'stock',img:'1758218096054-ef3c7b56582c',n:'Inventario y stock por tienda',d:'Ves cuánto hay de cada producto en cada tienda o almacén, mueves mercadería entre locales y te avisa cuando algo se acaba.',m:['tabla',{c:['Producto','Tienda 1','Tienda 2','Estado'],r:[['Cargador 20W','24','8','OK'],['Case iPhone 15','3','0','Reponer'],['Redmi Note 14','5','2','OK'],['Pantalla A54','1','0','Reponer']]},'Stock por tienda'],
+  f:['Stock por tienda o almacén','Transferencias entre tiendas','Alerta de stock mínimo','Kardex de entradas y salidas','Inventario físico con el celular','Variantes (color, capacidad)','Códigos de barras propios']},
+ {id:'tecnico',img:'1550041473-d296a3a8a18a',n:'Servicio técnico',d:'Recibes el equipo con una orden, registras la falla, el técnico y los repuestos. El cliente recibe avisos y su equipo sale con garantía.',m:['ticket',{f:[['Orden','OS-0457'],['Equipo','Samsung A54'],['Falla','Pantalla rota'],['Técnico','Luis'],['Repuesto','Pantalla A54 · S/ 180'],['Cobro','S/ 290']],s:['Recibido','En reparación','Listo','Entregado'],a:1},'Orden de servicio'],
+  f:['Orden de servicio con ticket y QR','Estados: recibido, en reparación, listo, entregado','Repuestos descontados del stock','Técnico asignado','Aviso al cliente por WhatsApp','Garantía de la reparación','Fotos del equipo al recibirlo','Clave o patrón y accesorios que deja']},
+ {id:'imei',img:'1758186378952-68ac2d1c8d39',n:'Equipos con IMEI y garantía',d:'Cada celular se controla por su IMEI: cuándo entró, a quién se vendió y hasta cuándo tiene garantía.',m:['tabla',{c:['IMEI','Modelo','Estado','Garantía'],r:[['3567…0412','Redmi Note 14','Vendido','12 meses'],['3581…2240','iPhone 13','Seminuevo','3 meses'],['3529…8877','Galaxy A15','En stock','12 meses']]},'Equipos'],
+  f:['Registro por IMEI o serie','Garantía por equipo','Equipos nuevos y seminuevos','Equipo en parte de pago','Historial de cada equipo','Búsqueda por IMEI al vender o reparar']},
+ {id:'comis',img:'1764795849768-c2410769d3d3',n:'Comisiones',d:'Calcula solo cuánto gana cada vendedor o técnico por sus ventas y reparaciones del mes.',m:['kpi',{k:[['Ventas mes','S/ 38,200'],['Comisiones','S/ 915'],['Meta','76%']],h:[['Ana',100,'S/ 420'],['Luis',74,'S/ 310'],['Jorge',44,'S/ 185']]},'Comisiones · diciembre'],
+  f:['Comisión por vendedor','Comisión por técnico','Porcentaje por producto o categoría','Metas mensuales','Reporte para pagar comisiones']},
+ {id:'turnos',img:'1753354868616-544973e405c9',n:'Trabajadores y turnos',d:'Organizas los turnos, ves quién abrió y cerró caja y apruebas los cambios de turno entre trabajadores.',m:['turnos',{d:['Lun','Mar','Mié','Jue','Vie','Sáb'],r:[['Ana','M','M','T','M','—','T'],['Luis','T','T','M','—','M','M'],['Jorge','—','M','M','T','T','M']]},'Turnos · semana 51'],
+  f:['Horario de turnos','Cambio de turno con aprobación','Marcación de asistencia con el celular','Cuadre de caja por turno','Permisos: qué puede ver cada usuario','Planilla básica']},
+ {id:'web',img:'1768987439370-bd60d3d0b28b',n:'Tienda online (e-commerce)',d:'Una web propia con tu catálogo, carrito y pagos. Los pedidos entran al mismo sistema y el stock se descuenta solo.',m:['shop',{p:[['Redmi 14','799'],['iPhone 13','1,690'],['Galaxy A15','549']]},'tutienda.pe'],
+  f:['Catálogo con fotos y precios','Carrito y pago online','Pedido por WhatsApp','Stock conectado con la tienda física','Delivery y recojo en tienda','Cupones y promociones','Dominio propio (.pe / .com)','Publicidad en Facebook, Instagram o TikTok']},
+ {id:'panel',img:'1551288049-bebda4e38f71',n:'Panel de indicadores',d:'Las cifras de tu negocio en una pantalla, en la PC o el celular: ventas, ganancia, productos más vendidos y comparación de tiendas.',m:['kpi',{k:[['Ventas hoy','S/ 2,480'],['Ganancia','S/ 760'],['Reparaciones','7']],b:[45,60,38,72,55,80,92]},'Panel · hoy'],
+  f:['Ventas por día, semana y mes','Ganancia real (venta menos costo)','Ventas por tienda y por vendedor','Productos más vendidos','Ingresos del servicio técnico','Alertas en el celular','Cierre del día por WhatsApp']},
+ {id:'clientes',img:'1697545806245-9795b6056141',n:'Clientes y WhatsApp',d:'La ficha de cada cliente con lo que compró y reparó, y mensajes por WhatsApp para recordatorios y promociones.',m:['tabla',{c:['Cliente','Última visita','Compras','Estado'],r:[['María T.','12/12','S/ 1,120','Al día'],['Carlos R.','10/12','S/ 35','Pendiente'],['Rosa L.','02/12','S/ 690','Al día']]},'Clientes'],
+  f:['Ficha del cliente (DNI o RUC)','Historial de compras y reparaciones','Recordatorios de garantía','Promociones por WhatsApp','Puntos o descuentos para clientes frecuentes']},
+ {id:'fin',img:'1772588627342-5ec373e236d8',n:'Caja, gastos y cuentas',d:'Controlas lo que entra y sale: gastos del local, cuentas por cobrar y por pagar, y cuánto debería haber en caja.',m:['tabla',{c:['Concepto','Tipo','Monto','Estado'],r:[['Alquiler local','Gasto','S/ 1,800','Pagado'],['Import Cell','Por pagar','S/ 1,800','Debe'],['Cuadre Yape','Ingreso','S/ 3,420','OK']]},'Caja y cuentas'],
+  f:['Registro de gastos','Cuentas por cobrar','Cuentas por pagar','Flujo de caja','Cuadre de Yape y Plin','Reporte para el contador']}
+];
+
+/* ---------- questions ---------- */
+const NET=[["ruc", "RUC"], ["razon", "Razón social"], ["correo", "Correo"], ["direccion", "Dirección de tu(s) tienda(s)"], ["horario", "Horario de atención"], ["anios", "¿Desde cuándo tienes el negocio?"], ["facebook", "Facebook"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["web", "Página web (si tienes)"], ["maps", "Google Maps"], ["marketplace", "Otras (Marketplace, Mercado Libre…)"]];
+const Q0=[
+ {k:'tiendas',t:'¿Cuántas tiendas o puntos de venta tienes?',o:['1','2','3','4 o más','Solo online']},
+ {k:'personal',t:'¿Cuántas personas trabajan contigo?',o:['Solo yo','2 a 3','4 a 6','7 o más']},
+ {k:'tecnicos',t:'¿Cuántos técnicos hacen reparaciones?',o:['Ninguno','1','2','3 o más','Lo tercerizo']},
+ {k:'vende',t:'¿Qué vendes?',m:1,o:['Accesorios','Cargadores y cables','Celulares nuevos','Celulares seminuevos','Repuestos','Servicio técnico','Tablets y laptops','Otros productos']},
+ {k:'ventasdia',t:'¿Cuántas ventas haces al día, aproximadamente?',o:['Menos de 20','20 a 50','50 a 100','Más de 100']},
+ {k:'productos',t:'¿Cuántos productos distintos manejas?',s:'(modelos, colores y accesorios)',o:['Menos de 200','200 a 1,000','1,000 a 5,000','Más de 5,000']},
+ {k:'control',t:'¿Cómo llevas el control hoy?',m:1,o:['Cuaderno','Excel','Otro sistema','De memoria']},
+ {k:'comprob',t:'¿Cómo emites tus comprobantes hoy?',m:1,o:['Talonario físico','Portal de SUNAT','Con otro sistema','Todavía no emito']},
+ {k:'regimen',t:'¿En qué régimen tributario estás?',o:['Nuevo RUS','RER','Mype tributario','Régimen general','No sé']},
+ {k:'online',t:'¿Dónde vendes por internet hoy?',m:1,o:['WhatsApp','Facebook','Marketplace','Instagram','TikTok','Web propia','Todavía no']},
+ {k:'pagos',t:'¿Cómo te pagan tus clientes?',m:1,o:['Efectivo','Yape','Plin','Tarjeta','Transferencia','Cuotas o crédito']},
+ {k:'equipos',t:'¿Qué equipos tienes en la tienda?',m:1,o:['PC','Laptop','Celular','Tablet','Ticketera','Lector de código de barras','Ninguno aún']}
+];
+const Q2=[
+ {k:'dolor',t:'¿Qué es lo que más te complica hoy?',m:1,o:['No sé cuánto gano','Se pierde mercadería','La caja no cuadra','No sé qué reponer','Controlar a los técnicos','Controlar al personal','Garantías y reclamos','Vender más por internet']},
+ {k:'inicio',t:'¿Cuándo te gustaría empezar?',o:['Este mes','En 1 a 2 meses','En 3 meses o más','Solo estoy averiguando']},
+ {k:'horario',t:'¿A qué hora prefieres que te llamemos?',m:1,o:['Mañana','Tarde','Noche']}
+];
+const VOICES=[
+ {k:'historia',t:'¿Cómo funciona tu negocio?',p:'Ej. Tengo 2 tiendas en el centro, vendo accesorios y equipos, y en una de ellas hacemos reparaciones. Compro a mayoristas cada semana…'},
+ {k:'problema',t:'¿Qué te gustaría controlar mejor y por qué?',p:'Ej. Quiero saber cuánto vendió cada tienda y que el técnico no use repuestos sin registrar…'},
+ {k:'celular',t:'¿Qué te gustaría ver en tu celular cada día?',p:'Ej. Las ventas del día por tienda, qué se está acabando y qué equipos están listos para entregar…'}
+];
+
+/* ---------- state ---------- */
+let S={f:{},mods:{},step:0};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.f)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- render ---------- */
+$('#heroL').innerHTML=mock('kpi',{k:[['Ventas hoy','S/ 2,480'],['Ganancia','S/ 760'],['Reparaciones','7']],b:[40,62,35,70,52,78,95]},'Panel · todas las tiendas')+mock('tabla',{c:['Producto','T1','T2','Estado'],r:[['Cargador 20W','24','8','OK'],['Case iPhone 15','3','0','Reponer']]},'Stock');
+$('#heroP').innerHTML=mock('pos',{p:[['Cargador','35'],['Mica','15'],['Cable','12'],['Case','25'],['Audíf.','59'],['Redmi','799']],t:'62.00',k:'Cobrar'},'Caja');
+
+const chipQ=q=>`<div class="q"><p>${q.t} ${q.s?`<small>${q.s}</small>`:''}${q.m?' <small>(puedes marcar varias)</small>':''}</p><div class="chips" data-k="${q.k}" data-m="${q.m||0}">${q.o.map(o=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(o)}">${o}</button>`).join('')}</div></div>`;
+$('#q0').innerHTML=Q0.map(chipQ).join('')+`<div class="q"><label class="f">Si usas otro sistema, ¿cuál?<input type="text" data-k="sistema"></label></div>`;
+$('#q2').innerHTML=Q2.map(chipQ).join('');
+$('#voices').innerHTML=VOICES.map(v=>`<div class="q voice"><label class="f" for="v_${v.k}">${v.t}</label><textarea id="v_${v.k}" data-k="${v.k}" placeholder="${esc(v.p)}"></textarea><button type="button" class="mic" data-t="v_${v.k}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2Z"/></svg><span>Hablar</span></button></div>`).join('')+`<p class="hint m1">Toca <b>Hablar</b>, cuenta con calma y toca de nuevo para terminar. Luego puedes corregir el texto.</p><p class="hint m2">En este navegador no se puede dictar. Escribe aquí o envíanos un audio por WhatsApp.</p>`;
+
+$('#mods').innerHTML=MODS.map(m=>`<article class="mod" data-id="${m.id}"><div class="pic" style="background-image:url(${U(m.img,700)})"><span class="badge">${''}</span>${mock(...m.m)}</div><div class="txt"><h3>${m.n}</h3><p>${m.d}</p><div class="pick"><button type="button" class="y" aria-pressed="false">Lo necesito</button><button type="button" class="l" aria-pressed="false">Más adelante</button></div><div class="feats"><span>¿Qué funciones te interesan?</span>${m.f.map((x,i)=>`<label><input type="checkbox" data-i="${i}"> ${x}</label>`).join('')}</div></div></article>`).join('');
+
+const REFS=[['1759975652551-cf4cdcf52973','Accesorios y cargadores','Stock exacto por tienda'],['1746005514011-ea00280f3b6e','Servicio técnico','Órdenes, repuestos y garantías'],['1764194790147-8a1e47a91a3f','Caja y comprobantes','Boleta, factura y notas'],['1758467700568-05de57ed46c4','Equipos y tienda online','IMEI, web y pedidos']];
+$('#refs').innerHTML=REFS.map(([id,t,s])=>`<figure style="background-image:url(${U(id,600)})"><figcaption>${t}<small>${s}</small></figcaption></figure>`).join('');
+$('#hero').style.backgroundImage=`url(${U('1768137348738-ce11911f54f6',1600)})`;
+const HEADS=['1758467700917-3517eb11ec8c','1556742111-a301076d9d18','1753354868616-544973e405c9','1697545806245-9795b6056141'];
+$$('section.step .head').forEach((h,i)=>h.style.backgroundImage=`url(${U(HEADS[i],1400)})`);
+const STEPS=['Tu negocio','Módulos','Cuéntanos','Enviar'];
+$('#stepnav').innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}"><b>${i+1}</b><span>${s}</span></button>`).join('');
+
+/* ---------- restore ---------- */
+$$('[data-k]').forEach(el=>{const k=el.dataset.k,v=S.f[k];if(v==null)return;
+ if(el.classList.contains('chips')){const a=[].concat(v);el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',a.includes(c.dataset.v)))}else el.value=v});
+$$('.mod').forEach(el=>{const st=S.mods[el.dataset.id];if(!st)return;paintMod(el,st)});
+function paintMod(el,st){el.querySelector('.badge').textContent=st.p=='ya'?'✓ Lo necesito':st.p=='luego'?'Más adelante':'';el.classList.toggle('ya',st.p=='ya');el.classList.toggle('luego',st.p=='luego');
+ el.querySelector('.y').setAttribute('aria-pressed',st.p=='ya');el.querySelector('.l').setAttribute('aria-pressed',st.p=='luego');
+ el.querySelectorAll('.feats input').forEach(c=>c.checked=(st.feats||[]).includes(+c.dataset.i))}
+function counts(){const v=Object.values(S.mods);$('#nY').textContent=v.filter(x=>x.p=='ya').length;$('#nL').textContent=v.filter(x=>x.p=='luego').length}
+counts();
+
+/* ---------- events ---------- */
+$('#f').addEventListener('submit',e=>e.preventDefault());
+$('#f').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S.f[k]=e.target.value;save()}});
+$('#f').addEventListener('click',e=>{
+ const c=e.target.closest('.chip');
+ if(c){const g=c.parentElement,k=g.dataset.k,multi=g.dataset.m=='1',on=c.getAttribute('aria-pressed')!='true';
+  if(!multi)g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  c.setAttribute('aria-pressed',on);
+  const sel=[...g.querySelectorAll('.chip[aria-pressed=true]')].map(x=>x.dataset.v);
+  S.f[k]=multi?sel:(sel[0]||'');save();return}
+ const pb=e.target.closest('.pick button');
+ if(pb){const el=pb.closest('.mod'),id=el.dataset.id,p=pb.classList.contains('y')?'ya':'luego',st=S.mods[id]||{feats:[]};
+  if(st.p==p){delete S.mods[id];paintMod(el,{p:'',feats:[]})}else{st.p=p;S.mods[id]=st;paintMod(el,st)}
+  counts();save();return}
+});
+$('#mods').addEventListener('change',e=>{const el=e.target.closest('.mod');if(!el)return;const st=S.mods[el.dataset.id];if(!st)return;
+ st.feats=[...el.querySelectorAll('.feats input:checked')].map(x=>+x.dataset.i);save()});
+
+function valid(n){
+ if(n>=1){const miss=[['negocio','el nombre del negocio'],['nombre','tu nombre'],['whatsapp','tu WhatsApp']].filter(([k])=>!(S.f[k]||'').trim());
+  if(miss.length){show(0);$('#e0').textContent='Falta '+miss.map(x=>x[1]).join(', ')+'.';return false}$('#e0').textContent=''}
+ if(n>=2){if(!Object.keys(S.mods).length){show(1);$('#e1').textContent='Marca al menos un módulo.';return false}$('#e1').textContent=''}
+ return true}
+function show(n){S.step=n;save();
+ $$('section.step').forEach(s=>s.classList.toggle('on',+s.dataset.s==n));
+ $$('#stepnav button').forEach((b,i)=>{b.toggleAttribute('aria-current',i==n);if(i==n)b.setAttribute('aria-current','step');b.classList.toggle('done',i<n)});
+ $('#prog').style.width=((n+1)/STEPS.length*100)+'%';
+ if(n==3)summary()}
+function goto(n){n=Math.max(0,Math.min(3,n));show(n);$('#form').scrollIntoView({block:'start'})}
+$$('[data-next]').forEach(b=>b.onclick=()=>goto(S.step+1));
+$$('[data-prev]').forEach(b=>b.onclick=()=>goto(S.step-1));
+$('#stepnav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)goto(+b.dataset.go)};
+$('#go').onclick=e=>{e.preventDefault();goto(0)};
+$('#tour').onclick=e=>{e.preventDefault();goto(1)};
+
+/* ---------- summary ---------- */
+function summary(){
+ const f=S.f,L=[],v=k=>[].concat(f[k]||[]).filter(Boolean).join(', ');
+ L.push('*Consulta: sistema para tienda de celulares*','');
+ L.push('*Negocio:* '+(f.negocio||''),'*Contacto:* '+(f.nombre||'')+' · '+(f.whatsapp||''));
+ if(f.ubicacion)L.push('*Ubicación:* '+f.ubicacion);
+ NET.forEach(([k,l])=>{if((f[k]||'').trim())L.push('*'+l+':* '+f[k].trim())});
+ L.push('');
+ Q0.forEach(q=>{const x=v(q.k);if(x)L.push('• '+q.t.replace(/^¿|\?$/g,'')+': '+x)});
+ if(f.sistema)L.push('• Sistema actual: '+f.sistema);
+ const block=(p,title)=>{const ms=MODS.filter(m=>S.mods[m.id]&&S.mods[m.id].p==p);if(!ms.length)return;
+  L.push('',title);ms.forEach(m=>{const ft=(S.mods[m.id].feats||[]).map(i=>m.f[i]);L.push('✔ '+m.n+(ft.length?': '+ft.join(', '):''))})};
+ block('ya','*Módulos que necesita ahora:*');block('luego','*Módulos para más adelante:*');
+ VOICES.forEach(q=>{if((f[q.k]||'').trim())L.push('','*'+q.t+'*',f[q.k].trim())});
+ L.push('');Q2.forEach(q=>{const x=v(q.k);if(x)L.push('• '+q.t.replace(/^¿|\?$/g,'')+': '+x)});
+ const txt=L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+ $('#sum').textContent=txt;
+ const miss=[['negocio','el nombre del negocio'],['nombre','tu nombre'],['whatsapp','tu WhatsApp']].filter(([k])=>!(f[k]||'').trim()).map(x=>x[1]);
+ if(!Object.keys(S.mods).length)miss.push('al menos un módulo (paso 2)');
+ $('#waSend').setAttribute('aria-disabled',miss.length>0);
+ $('#okmsg').style.color=miss.length?'var(--acc2)':'';$('#okmsg').textContent=miss.length?'Para enviar falta: '+miss.join(', ')+'.':'';
+ $('#waSend').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+ return txt}
+$('#copy').onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('#okmsg').textContent='Respuestas copiadas. Pégalas en WhatsApp al +51 946 866 424.'}catch(e){const r=document.createRange();r.selectNodeContents($('#sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#okmsg').textContent='Texto seleccionado: cópialo con Ctrl+C o mantén presionado en el celular.'}};
+$('#waSend').addEventListener('click',()=>{summary();$('#okmsg').style.color='';$('#okmsg').textContent='Se abrió WhatsApp con tus respuestas. Solo falta tocar Enviar allí.'});
+$('#waAudio').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Julio, te envío un audio contándote sobre mi tienda de celulares'+(S.f.negocio?' ('+S.f.negocio+')':'')+'.');
+
+/* ---------- voice dictation ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let dict=null,cur=null,base='',rec=null;
+const join=(a,b)=>(a&&b?a.replace(/\s+$/,'')+' ':a)+(b||'');
+function setMics(){document.body.classList.toggle('canmic',!!(dict||SR));document.body.classList.toggle('nomic',!(dict||SR))}
+function ui(on){$$('.mic').forEach(b=>{const me=on&&cur&&b.dataset.t==cur.id;b.classList.toggle('rec',me);b.setAttribute('aria-pressed',me);b.querySelector('span').textContent=me?'Detener':'Hablar'})}
+function fail(){cur=null;ui(false);document.body.classList.remove('canmic');document.body.classList.add('nomic')}
+function commit(){if(cur){S.f[cur.dataset.k]=cur.value;save()}}
+setMics();
+try{if(window.claude&&claude.use)claude.use('dictation').then(d=>{if(!d)return;dict=d;
+ d.onPartial(({text})=>{if(cur)cur.value=join(base,text)});
+ d.onFinal(({text})=>{if(cur){base=join(base,text);cur.value=base;commit()}});
+ d.onState(({state})=>{if(state=='listening')ui(true);else if(state=='idle'){commit();cur=null;ui(false)}});
+ setMics()}).catch(()=>{})}catch(e){}
+$('#voices').addEventListener('click',e=>{const b=e.target.closest('.mic');if(!b)return;
+ const ta=document.getElementById(b.dataset.t),same=cur==ta;
+ if(cur){if(dict)dict.stop().catch(()=>{});else if(rec)rec.stop();commit();cur=null;ui(false);if(same)return}
+ cur=ta;base=ta.value;
+ if(dict){dict.start().catch(err=>{if(String(err&&err.message||err).includes('not_granted'))fail();else{cur=null;ui(false)}});ui(true);return}
+ if(!SR)return fail();
+ rec=new SR();rec.lang='es-PE';rec.continuous=true;rec.interimResults=true;
+ rec.onresult=ev=>{let fin='',tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)fin+=r[0].transcript;else tmp+=r[0].transcript}
+  if(fin){base=join(base,fin.trim());commit()}if(cur)cur.value=join(base,tmp.trim())};
+ rec.onerror=ev=>{if(/not-allowed|service-not-allowed|audio-capture/.test(ev.error))fail()};
+ rec.onend=()=>{if(cur){cur.value=base;commit()}cur=null;ui(false)};
+ try{rec.start();ui(true)}catch(err){fail()}
+});
+
+show(Math.min(S.step||0,3));
+}
+</script>
+</body>
+</html>
