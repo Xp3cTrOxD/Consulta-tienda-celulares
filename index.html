@@ -219,15 +219,15 @@ footer b{color:#e4f3f8}footer a{color:#9fc0cc}
       <button type="button" class="btn" id="sendSheet">Enviar mis respuestas</button>
     </div>
     <p class="ok" id="okmsg"></p>
-    <div class="done" id="done" hidden><h3>¡Listo, recibimos tus respuestas!</h3><p>Julio las revisará y te escribirá por WhatsApp con tu propuesta. Si quieres, avísale también por WhatsApp.</p></div>
-    <p class="hint" style="margin-top:18px">¿Problemas para enviar? Usa una de estas opciones:</p>
-    <div class="send" style="margin-top:8px">
+    <div class="done" id="done" hidden><h3>¡Listo, recibimos tus respuestas!</h3><p>Julio las revisará y te escribirá por WhatsApp con tu propuesta.</p></div>
+    <div id="backup" style="display:none">
+    <div class="send">
       <a class="btn wa" id="waSend" href="#">Enviar por WhatsApp</a>
       <button type="button" class="btn ghost" id="share" style="display:none">Compartir respuestas completas</button>
       <button type="button" class="btn ghost" id="copy">Copiar respuestas</button>
       <button type="button" class="btn ghost" id="dl">Descargar respuestas</button>
     </div>
-    <p class="hint">Si WhatsApp no se abre, usa <b>Compartir</b>, <b>Copiar</b> o <b>Descargar</b> y envíalo al <b>+51 946 866 424</b>. Tus respuestas quedan guardadas en este celular aunque cierres la página.</p>
+    </div>
   </div>
   <div class="nav"><button type="button" class="btn ghost" data-prev>Atrás</button></div>
 </section>
@@ -445,7 +445,7 @@ $('#sendSheet').onclick=()=>{const t=summary();if($('#waSend').getAttribute('ari
  const b=$('#sendSheet');b.disabled=true;b.textContent='Enviando…';say('');
  fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row())})
  .then(()=>{S.f.enviado=new Date().toISOString();save();b.textContent='Respuestas enviadas ✓';$('#done').hidden=false;$('#done').scrollIntoView({block:'center'})})
- .catch(()=>{b.disabled=false;b.textContent='Reintentar envío';say('No se pudo enviar. Revisa tu internet y reintenta, o usa WhatsApp abajo.',1)})};
+ .catch(()=>{b.disabled=false;b.textContent='Reintentar envío';say('No se pudo enviar. Revisa tu conexión a internet y toca Reintentar envío.',1)})};
 $('#copy').onclick=()=>{const t=summary();copyText(t).then(ok=>{if(ok)say('Respuestas copiadas. Abre WhatsApp, entra al chat con Julio (+51 946 866 424) y mantén presionado para pegar.');
  else{const r=document.createRange();r.selectNodeContents($('#sum'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);say('Mantén presionado el texto de arriba y elige Copiar.',1)}})};
 if(navigator.share)$('#share').style.display='';
