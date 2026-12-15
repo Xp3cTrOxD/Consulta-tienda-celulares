@@ -145,6 +145,7 @@ input:focus,textarea:focus{border-color:var(--acc);outline:none}
 .callout{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:light-dark(#fff0f6,#2a1424);border:1px solid #ff2e7e55;border-radius:14px;padding:14px 18px;margin-bottom:18px}
 .sum{white-space:pre-wrap;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;max-height:520px;overflow:auto}
 .send{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.done{margin-top:16px;padding:18px 20px;border-radius:14px;background:light-dark(#d6f5ea,#0b3b31);border:1px solid #0d8a6a66}.done p{margin-top:6px}
 .ok{color:var(--ok);font-weight:600;margin-top:10px;min-height:1.5em}
 footer{background:var(--deep);color:#9fc0cc;padding:26px 0;font-size:14px}
 footer b{color:#e4f3f8}footer a{color:#9fc0cc}
@@ -211,16 +212,21 @@ footer b{color:#e4f3f8}footer a{color:#9fc0cc}
 </section>
 
 <section class="step" data-s="3">
-  <div class="head"><span class="n">Paso 4 de 4</span><h2>Revisa y envía</h2><p>Esto es lo que nos vas a enviar. Con esta información te preparamos la propuesta y te escribimos por WhatsApp.</p></div>
+  <div class="head"><span class="n">Paso 4 de 4</span><h2>Revisa y envía</h2><p>Revisa tus respuestas y toca <b>Enviar mis respuestas</b>. Nos llegan al instante y te escribimos por WhatsApp con tu propuesta.</p></div>
   <div class="panel">
     <div class="sum" id="sum" style="-webkit-user-select:text;user-select:text"></div>
     <div class="send">
+      <button type="button" class="btn" id="sendSheet">Enviar mis respuestas</button>
+    </div>
+    <p class="ok" id="okmsg"></p>
+    <div class="done" id="done" hidden><h3>¡Listo, recibimos tus respuestas!</h3><p>Julio las revisará y te escribirá por WhatsApp con tu propuesta. Si quieres, avísale también por WhatsApp.</p></div>
+    <p class="hint" style="margin-top:18px">¿Problemas para enviar? Usa una de estas opciones:</p>
+    <div class="send" style="margin-top:8px">
       <a class="btn wa" id="waSend" href="#">Enviar por WhatsApp</a>
       <button type="button" class="btn ghost" id="share" style="display:none">Compartir respuestas completas</button>
       <button type="button" class="btn ghost" id="copy">Copiar respuestas</button>
       <button type="button" class="btn ghost" id="dl">Descargar respuestas</button>
     </div>
-    <p class="ok" id="okmsg"></p>
     <p class="hint">Si WhatsApp no se abre, usa <b>Compartir</b>, <b>Copiar</b> o <b>Descargar</b> y envíalo al <b>+51 946 866 424</b>. Tus respuestas quedan guardadas en este celular aunque cierres la página.</p>
   </div>
   <div class="nav"><button type="button" class="btn ghost" data-prev>Atrás</button></div>
@@ -387,6 +393,7 @@ $('#tour').onclick=e=>{e.preventDefault();if(FREE)goto(1);else{goto(0)}};
 
 /* ---------- summary ---------- */
 let FULL='';
+const SHEET='https://script.google.com/macros/s/AKfycbyfE5vVengCbSpQg-4nfJqCL5s_yhPSB5DTUz9Mwj-XM86JYb7qBu6mE8PVJll9j8CM1g/exec';
 function summary(){
  const f=S.f,L=[],v=k=>[].concat(f[k]||[]).filter(Boolean).join(', ');
  L.push('*Consulta: sistema para tienda de celulares*','');
@@ -423,6 +430,22 @@ function copyText(t){
 function legacy(t){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(ta);
  ta.focus();ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok}
 function say(m,bad){$('#okmsg').style.color=bad?'var(--acc2)':'';$('#okmsg').textContent=m}
+
+function row(){const f=S.f,v=k=>[].concat(f[k]||[]).filter(Boolean).join(', '),o={};
+ const d=new Date();o['Fecha (cliente)']=d.toLocaleString('es-PE');
+ o['Negocio']=f.negocio||'';o['Contacto']=f.nombre||'';o['WhatsApp']=f.whatsapp||'';o['Ubicación']=f.ubicacion||'';
+ NET.forEach(([k,l])=>o[l]=f[k]||'');
+ Q0.forEach(q=>o[q.t.replace(/^¿|\?$/g,'')]=v(q.k));o['Sistema actual']=f.sistema||'';
+ const ms=p=>MODS.filter(m=>S.mods[m.id]&&S.mods[m.id].p==p).map(m=>{const ft=(S.mods[m.id].feats||[]).map(i=>m.f[i]);return m.n+(ft.length?' ('+ft.join(', ')+')':'')}).join(' | ');
+ o['Módulos ahora']=ms('ya');o['Módulos más adelante']=ms('luego');o['Otros módulos']=f.otros||'';
+ VOICES.forEach(q=>o[q.t.replace(' *','').replace(/^¿|\?$/g,'')]=f[q.k]||'');
+ Q2.forEach(q=>o[q.t.replace(/^¿|\?$/g,'')]=v(q.k));
+ o['Envió audio por WhatsApp']=f.audio?'Sí':'';o['Resumen completo']=summary();return o}
+$('#sendSheet').onclick=()=>{const t=summary();if($('#waSend').getAttribute('aria-disabled')=='true'){$('#okmsg').scrollIntoView({block:'center'});return}
+ const b=$('#sendSheet');b.disabled=true;b.textContent='Enviando…';say('');
+ fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row())})
+ .then(()=>{S.f.enviado=new Date().toISOString();save();b.textContent='Respuestas enviadas ✓';$('#done').hidden=false;$('#done').scrollIntoView({block:'center'})})
+ .catch(()=>{b.disabled=false;b.textContent='Reintentar envío';say('No se pudo enviar. Revisa tu internet y reintenta, o usa WhatsApp abajo.',1)})};
 $('#copy').onclick=()=>{const t=summary();copyText(t).then(ok=>{if(ok)say('Respuestas copiadas. Abre WhatsApp, entra al chat con Julio (+51 946 866 424) y mantén presionado para pegar.');
  else{const r=document.createRange();r.selectNodeContents($('#sum'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);say('Mantén presionado el texto de arriba y elige Copiar.',1)}})};
 if(navigator.share)$('#share').style.display='';
