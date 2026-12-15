@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sistema para tu tienda de celulares</title>
 <meta name="claude:search" content="Formulario de consulta en cuatro pasos para el dueño de una tienda de celulares y servicio técnico, con datos del negocio y sus redes sociales. Marca los módulos de un sistema a medida (punto de venta, facturación, compras, stock por tienda, servicio técnico, IMEI, comisiones, turnos, tienda online, panel de indicadores), cada uno con un mock-up de pantalla, y describe su negocio escribiendo o dictando por voz. Al final envía el resumen por WhatsApp. Parecido a un cuestionario de requerimientos para un ERP.">
@@ -239,7 +240,8 @@ footer b{color:#e4f3f8}footer a{color:#9fc0cc}
 
 <script>
 {
-const WA='51946866424', KEY='cel-form-v1';
+const WA='51946866424', KEY='cel-form-v1', VER='2026-12-15-3';
+try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==VER&&!sessionStorage.getItem('rl'+v)){sessionStorage.setItem('rl'+v,'1');location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}).catch(()=>{})}catch(e){}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const U=(id,w)=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&q=70&w='+(w||800);
 const FREE=location.hash=='#vista';
@@ -306,7 +308,7 @@ const Q0=[
 const Q2=[
  {k:'dolor',t:'¿Qué es lo que más te complica hoy?',m:1,o:['No sé cuánto gano','Se pierde mercadería','La caja no cuadra','No sé qué reponer','Controlar a los técnicos','Controlar al personal','Garantías y reclamos','Vender más por internet']},
  {k:'inicio',t:'¿Cuándo te gustaría empezar?',o:['Este mes','En 1 a 2 meses','En 3 meses o más','Solo estoy averiguando']},
- {k:'horario',t:'¿A qué hora prefieres que te llamemos?',m:1,o:['Mañana','Tarde','Noche']}
+ {k:'llamar',t:'¿A qué hora prefieres que te llamemos?',m:1,o:['Mañana','Tarde','Noche']}
 ];
 const VOICES=[
  {k:'historia',t:'¿Cómo funciona tu negocio? *',p:'Ej. Tengo 2 tiendas en el centro, vendo accesorios y equipos, y en una de ellas hacemos reparaciones. Compro a mayoristas cada semana…'},
@@ -318,6 +320,8 @@ const VOICES=[
 /* ---------- state ---------- */
 let S={f:{},mods:{},step:0};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.f)S=Object.assign(S,o)}catch(e){}
+if(Array.isArray(S.f.horario)){S.f.llamar=S.f.horario;S.f.horario=''}
+for(const k in S.f){if(S.f[k]==null)delete S.f[k]}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- render ---------- */
@@ -383,7 +387,7 @@ function show(n){S.step=n;save();
  $$('section.step').forEach(s=>s.classList.toggle('on',+s.dataset.s==n));
  $$('#stepnav button').forEach((b,i)=>{b.toggleAttribute('aria-current',i==n);if(i==n)b.setAttribute('aria-current','step');b.classList.toggle('done',i<n)});
  $('#prog').style.width=((n+1)/STEPS.length*100)+'%';
- if(n==3)summary()}
+ if(n==3){try{summary()}catch(e){say('Ocurrió un error al mostrar el resumen. Recarga la página.',1)}}}
 function goto(n){n=Math.max(0,Math.min(3,n));if(n>S.step&&!valid(n))return;show(n);$('#form').scrollIntoView({block:'start'})}
 $$('[data-next]').forEach(b=>b.onclick=()=>goto(S.step+1));
 $$('[data-prev]').forEach(b=>b.onclick=()=>goto(S.step-1));
@@ -392,6 +396,7 @@ $('#go').onclick=e=>{e.preventDefault();goto(0)};
 $('#tour').onclick=e=>{e.preventDefault();if(FREE)goto(1);else{goto(0)}};
 
 /* ---------- summary ---------- */
+const txt0=x=>[].concat(x==null?[]:x).join(', ').trim();
 let FULL='';
 const SHEET='https://script.google.com/macros/s/AKfycbyfE5vVengCbSpQg-4nfJqCL5s_yhPSB5DTUz9Mwj-XM86JYb7qBu6mE8PVJll9j8CM1g/exec';
 function summary(){
@@ -399,15 +404,15 @@ function summary(){
  L.push('*Consulta: sistema para tienda de celulares*','');
  L.push('*Negocio:* '+(f.negocio||''),'*Contacto:* '+(f.nombre||'')+' · '+(f.whatsapp||''));
  if(f.ubicacion)L.push('*Ubicación:* '+f.ubicacion);
- NET.forEach(([k,l])=>{if((f[k]||'').trim())L.push('*'+l+':* '+f[k].trim())});
+ NET.forEach(([k,l])=>{const x=txt0(f[k]);if(x)L.push('*'+l+':* '+x)});
  L.push('');
  Q0.forEach(q=>{const x=v(q.k);if(x)L.push('• '+q.t.replace(/^¿|\?$/g,'')+': '+x)});
  if(f.sistema)L.push('• Sistema actual: '+f.sistema);
  const block=(p,title)=>{const ms=MODS.filter(m=>S.mods[m.id]&&S.mods[m.id].p==p);if(!ms.length)return;
   L.push('',title);ms.forEach(m=>{const ft=(S.mods[m.id].feats||[]).map(i=>m.f[i]);L.push('✔ '+m.n+(ft.length?': '+ft.join(', '):''))})};
  block('ya','*Módulos que necesita ahora:*');block('luego','*Módulos para más adelante:*');
- if((f.otros||'').trim())L.push('','*Otros módulos o funciones que le interesan:*',f.otros.trim());
- VOICES.forEach(q=>{if((f[q.k]||'').trim())L.push('','*'+q.t.replace(' *','')+'*',f[q.k].trim())});
+ if(txt0(f.otros))L.push('','*Otros módulos o funciones que le interesan:*',txt0(f.otros));
+ VOICES.forEach(q=>{const x=txt0(f[q.k]);if(x)L.push('','*'+q.t.replace(' *','')+'*',x)});
  L.push('');Q2.forEach(q=>{const x=v(q.k);if(x)L.push('• '+q.t.replace(/^¿|\?$/g,'')+': '+x)});
  const txt=L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
  $('#sum').textContent=txt;
@@ -434,18 +439,23 @@ function say(m,bad){$('#okmsg').style.color=bad?'var(--acc2)':'';$('#okmsg').tex
 function row(){const f=S.f,v=k=>[].concat(f[k]||[]).filter(Boolean).join(', '),o={};
  const d=new Date();o['Fecha (cliente)']=d.toLocaleString('es-PE');
  o['Negocio']=f.negocio||'';o['Contacto']=f.nombre||'';o['WhatsApp']=f.whatsapp||'';o['Ubicación']=f.ubicacion||'';
- NET.forEach(([k,l])=>o[l]=f[k]||'');
+ NET.forEach(([k,l])=>o[l]=txt0(f[k]));
  Q0.forEach(q=>o[q.t.replace(/^¿|\?$/g,'')]=v(q.k));o['Sistema actual']=f.sistema||'';
  const ms=p=>MODS.filter(m=>S.mods[m.id]&&S.mods[m.id].p==p).map(m=>{const ft=(S.mods[m.id].feats||[]).map(i=>m.f[i]);return m.n+(ft.length?' ('+ft.join(', ')+')':'')}).join(' | ');
  o['Módulos ahora']=ms('ya');o['Módulos más adelante']=ms('luego');o['Otros módulos']=f.otros||'';
- VOICES.forEach(q=>o[q.t.replace(' *','').replace(/^¿|\?$/g,'')]=f[q.k]||'');
+ VOICES.forEach(q=>o[q.t.replace(' *','').replace(/^¿|\?$/g,'')]=txt0(f[q.k]));
  Q2.forEach(q=>o[q.t.replace(/^¿|\?$/g,'')]=v(q.k));
  o['Envió audio por WhatsApp']=f.audio?'Sí':'';o['Resumen completo']=summary();return o}
-$('#sendSheet').onclick=()=>{const t=summary();if($('#waSend').getAttribute('aria-disabled')=='true'){$('#okmsg').scrollIntoView({block:'center'});return}
- const b=$('#sendSheet');b.disabled=true;b.textContent='Enviando…';say('');
- fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row())})
- .then(()=>{S.f.enviado=new Date().toISOString();save();b.textContent='Respuestas enviadas ✓';$('#done').hidden=false;$('#done').scrollIntoView({block:'center'})})
- .catch(()=>{b.disabled=false;b.textContent='Reintentar envío';say('No se pudo enviar. Revisa tu conexión a internet y toca Reintentar envío.',1)})};
+$('#sendSheet').onclick=()=>{const b=$('#sendSheet');
+ try{summary();
+  for(let st=0;st<3;st++){const m=need(st);if(m.length){show(st);$('#e'+st).textContent='Antes de enviar completa: '+m.join(', ')+'.';$('#e'+st).scrollIntoView({block:'center'});return}}
+  if(!Object.keys(S.mods).length){show(1);$('#e1').textContent='Marca al menos un módulo.';return}
+  b.disabled=true;b.textContent='Enviando…';say('');
+  const body=JSON.stringify(row());
+  const ok=()=>{S.f.enviado=new Date().toISOString();save();b.textContent='Respuestas enviadas ✓';$('#done').hidden=false;$('#done').scrollIntoView({block:'center'})};
+  const fail=()=>{b.disabled=false;b.textContent='Reintentar envío';say('No se pudo enviar. Revisa tu conexión a internet y toca Reintentar envío.',1)};
+  fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(ok).catch(()=>{try{if(navigator.sendBeacon&&navigator.sendBeacon(SHEET,new Blob([body],{type:'text/plain'})))return ok()}catch(e){}fail()});
+ }catch(err){b.disabled=false;b.textContent='Enviar mis respuestas';say('Ocurrió un error al preparar el envío ('+(err&&err.message||err)+'). Recarga la página y vuelve a tocar Enviar; tus respuestas siguen guardadas.',1)}};
 $('#copy').onclick=()=>{const t=summary();copyText(t).then(ok=>{if(ok)say('Respuestas copiadas. Abre WhatsApp, entra al chat con Julio (+51 946 866 424) y mantén presionado para pegar.');
  else{const r=document.createRange();r.selectNodeContents($('#sum'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);say('Mantén presionado el texto de arriba y elige Copiar.',1)}})};
 if(navigator.share)$('#share').style.display='';
