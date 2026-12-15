@@ -195,6 +195,7 @@ footer b{color:#e4f3f8}footer a{color:#9fc0cc}
 <section class="step" data-s="1">
   <div class="head"><span class="n">Paso 2 de 4</span><h2>¿Qué quieres controlar?</h2><p>Cada módulo muestra cómo se vería la pantalla. Marca <b>Lo necesito</b> o <b>Más adelante</b> y elige las funciones que te interesan.</p></div>
   <div class="mods" id="mods"></div>
+  <div class="panel" style="margin-top:18px"><div class="q voice" style="margin:0" id="otrosBox"></div></div>
   <div class="count"><span><b id="nY">0</b> módulos ahora · <b id="nL">0</b> más adelante</span><button type="button" class="btn" data-next>Siguiente</button></div>
   <p class="err" id="e1"></p>
   <div class="nav"><button type="button" class="btn ghost" data-prev>Atrás</button></div>
@@ -301,7 +302,8 @@ const Q2=[
 ];
 const VOICES=[
  {k:'historia',t:'¿Cómo funciona tu negocio? *',p:'Ej. Tengo 2 tiendas en el centro, vendo accesorios y equipos, y en una de ellas hacemos reparaciones. Compro a mayoristas cada semana…'},
- {k:'problema',t:'¿Qué te gustaría controlar mejor y por qué?',p:'Ej. Quiero saber cuánto vendió cada tienda y que el técnico no use repuestos sin registrar…'},
+ {k:'problema',t:'¿Cuál es tu principal problema hoy? *',p:'Ej. No sé cuánto gano al mes porque compro y vendo sin anotar los costos…'},
+ {k:'mejorar',t:'¿Qué te gustaría controlar mejor y por qué?',p:'Ej. Quiero saber cuánto vendió cada tienda y que el técnico no use repuestos sin registrar…'},
  {k:'celular',t:'¿Qué te gustaría ver en tu celular cada día?',p:'Ej. Las ventas del día por tienda, qué se está acabando y qué equipos están listos para entregar…'}
 ];
 
@@ -317,6 +319,9 @@ $('#heroP').innerHTML=mock('pos',{p:[['Cargador','35'],['Mica','15'],['Cable','1
 const chipQ=q=>`<div class="q"><p>${q.t}${REQ0.includes(q.k)||['dolor','inicio'].includes(q.k)?' <em style="font-style:normal;color:var(--acc2)">*</em>':''} ${q.s?`<small>${q.s}</small>`:''}${q.m?' <small>(puedes marcar varias)</small>':''}</p><div class="chips" data-k="${q.k}" data-m="${q.m||0}">${q.o.map(o=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(o)}">${o}</button>`).join('')}</div></div>`;
 $('#q0').innerHTML=Q0.map(chipQ).join('')+`<div class="q"><label class="f">Si usas otro sistema, ¿cuál?<input type="text" data-k="sistema"></label></div>`;
 $('#q2').innerHTML=Q2.map(chipQ).join('');
+const OTROS={k:'otros',t:'¿Te interesa otro módulo o función que no está en la lista?',p:'Ej. Control de envíos a provincia, venta por mayor a otros técnicos, alquiler de equipos…'};
+const vbox=v=>`<label class="f" for="v_${v.k}">${v.t}</label><textarea id="v_${v.k}" data-k="${v.k}" placeholder="${esc(v.p)}"></textarea><button type="button" class="mic" data-t="v_${v.k}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2Z"/></svg><span>Hablar</span></button>`;
+$('#otrosBox').innerHTML=vbox(OTROS);
 $('#voices').innerHTML=VOICES.map(v=>`<div class="q voice"><label class="f" for="v_${v.k}">${v.t}</label><textarea id="v_${v.k}" data-k="${v.k}" placeholder="${esc(v.p)}"></textarea><button type="button" class="mic" data-t="v_${v.k}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2Z"/></svg><span>Hablar</span></button></div>`).join('')+`<p class="hint m1">Toca <b>Hablar</b>, cuenta con calma y toca de nuevo para terminar. Luego puedes corregir el texto.</p><p class="hint m2">En este navegador no se puede dictar. Escribe aquí o envíanos un audio por WhatsApp.</p>`;
 
 $('#mods').innerHTML=MODS.map(m=>`<article class="mod" data-id="${m.id}"><div class="pic" style="background-image:url(${U(m.img,700)})"><span class="badge">${''}</span>${mock(...m.m)}</div><div class="txt"><h3>${m.n}</h3><p>${m.d}</p><div class="pick"><button type="button" class="y" aria-pressed="false">Lo necesito</button><button type="button" class="l" aria-pressed="false">Más adelante</button></div><div class="feats"><span>¿Qué funciones te interesan?</span>${m.f.map((x,i)=>`<label><input type="checkbox" data-i="${i}"> ${x}</label>`).join('')}</div></div></article>`).join('');
@@ -361,7 +366,7 @@ function need(n){const f=S.f,has=k=>[].concat(f[k]||[]).filter(x=>String(x).trim
  if(n==0){[['negocio','nombre del negocio'],['nombre','tu nombre'],['whatsapp','tu WhatsApp']].forEach(([k,l])=>{if(!has(k))m.push(l)});
   REQ0.forEach(k=>{if(!has(k))m.push('"'+Q0.find(q=>q.k==k).t+'"')})}
  if(n==1&&!Object.keys(S.mods).length)m.push('marca al menos un módulo');
- if(n==2){if((f.historia||'').trim().length<20&&!f.audio)m.push('cuéntanos cómo funciona tu negocio (o envíanos un audio)');if(!has('dolor'))m.push('"¿Qué es lo que más te complica hoy?"');if(!has('inicio'))m.push('"¿Cuándo te gustaría empezar?"')}
+ if(n==2){if((f.historia||'').trim().length<20&&!f.audio)m.push('cuéntanos cómo funciona tu negocio (o envíanos un audio)');if((f.problema||'').trim().length<10&&!f.audio)m.push('escribe cuál es tu principal problema hoy');if(!has('dolor'))m.push('"¿Qué es lo que más te complica hoy?"');if(!has('inicio'))m.push('"¿Cuándo te gustaría empezar?"')}
  return m}
 function valid(n){if(FREE)return true;
  for(let i=0;i<n;i++){const m=need(i);if(m.length){show(i);$('#e'+i).textContent='Para continuar completa: '+m.join(', ')+'.';$('#e'+i).scrollIntoView({block:'center'});return false}$('#e'+i).textContent=''}
@@ -391,7 +396,8 @@ function summary(){
  const block=(p,title)=>{const ms=MODS.filter(m=>S.mods[m.id]&&S.mods[m.id].p==p);if(!ms.length)return;
   L.push('',title);ms.forEach(m=>{const ft=(S.mods[m.id].feats||[]).map(i=>m.f[i]);L.push('✔ '+m.n+(ft.length?': '+ft.join(', '):''))})};
  block('ya','*Módulos que necesita ahora:*');block('luego','*Módulos para más adelante:*');
- VOICES.forEach(q=>{if((f[q.k]||'').trim())L.push('','*'+q.t+'*',f[q.k].trim())});
+ if((f.otros||'').trim())L.push('','*Otros módulos o funciones que le interesan:*',f.otros.trim());
+ VOICES.forEach(q=>{if((f[q.k]||'').trim())L.push('','*'+q.t.replace(' *','')+'*',f[q.k].trim())});
  L.push('');Q2.forEach(q=>{const x=v(q.k);if(x)L.push('• '+q.t.replace(/^¿|\?$/g,'')+': '+x)});
  const txt=L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
  $('#sum').textContent=txt;
@@ -420,7 +426,7 @@ try{if(window.claude&&claude.use)claude.use('dictation').then(d=>{if(!d)return;d
  d.onFinal(({text})=>{if(cur){base=join(base,text);cur.value=base;commit()}});
  d.onState(({state})=>{if(state=='listening')ui(true);else if(state=='idle'){commit();cur=null;ui(false)}});
  setMics()}).catch(()=>{})}catch(e){}
-$('#voices').addEventListener('click',e=>{const b=e.target.closest('.mic');if(!b)return;
+$('#f').addEventListener('click',e=>{const b=e.target.closest('.mic');if(!b)return;
  const ta=document.getElementById(b.dataset.t),same=cur==ta;
  if(cur){if(dict)dict.stop().catch(()=>{});else if(rec)rec.stop();commit();cur=null;ui(false);if(same)return}
  cur=ta;base=ta.value;
