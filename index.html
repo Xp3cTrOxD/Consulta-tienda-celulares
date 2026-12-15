@@ -213,13 +213,15 @@ footer b{color:#e4f3f8}footer a{color:#9fc0cc}
 <section class="step" data-s="3">
   <div class="head"><span class="n">Paso 4 de 4</span><h2>Revisa y envía</h2><p>Esto es lo que nos vas a enviar. Con esta información te preparamos la propuesta y te escribimos por WhatsApp.</p></div>
   <div class="panel">
-    <div class="sum" id="sum"></div>
+    <div class="sum" id="sum" style="-webkit-user-select:text;user-select:text"></div>
     <div class="send">
-      <a class="btn wa" id="waSend" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <a class="btn wa" id="waSend" href="#">Enviar por WhatsApp</a>
+      <button type="button" class="btn ghost" id="share" style="display:none">Compartir respuestas completas</button>
       <button type="button" class="btn ghost" id="copy">Copiar respuestas</button>
+      <button type="button" class="btn ghost" id="dl">Descargar respuestas</button>
     </div>
     <p class="ok" id="okmsg"></p>
-    <p class="hint">Si WhatsApp no se abre, copia tus respuestas y pégalas en un chat al <b>+51 946 866 424</b>.</p>
+    <p class="hint">Si WhatsApp no se abre, usa <b>Compartir</b>, <b>Copiar</b> o <b>Descargar</b> y envíalo al <b>+51 946 866 424</b>. Tus respuestas quedan guardadas en este celular aunque cierres la página.</p>
   </div>
   <div class="nav"><button type="button" class="btn ghost" data-prev>Atrás</button></div>
 </section>
@@ -384,6 +386,7 @@ $('#go').onclick=e=>{e.preventDefault();goto(0)};
 $('#tour').onclick=e=>{e.preventDefault();if(FREE)goto(1);else{goto(0)}};
 
 /* ---------- summary ---------- */
+let FULL='';
 function summary(){
  const f=S.f,L=[],v=k=>[].concat(f[k]||[]).filter(Boolean).join(', ');
  L.push('*Consulta: sistema para tienda de celulares*','');
@@ -405,10 +408,27 @@ function summary(){
  if(!Object.keys(S.mods).length)miss.push('al menos un módulo (paso 2)');
  $('#waSend').setAttribute('aria-disabled',miss.length>0);
  $('#okmsg').style.color=miss.length?'var(--acc2)':'';$('#okmsg').textContent=miss.length?'Para enviar falta: '+miss.join(', ')+'.':'';
- $('#waSend').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+ let wa=txt;
+ if(wa.length>1400){const mods=MODS.filter(m=>S.mods[m.id]);
+  wa=['*Consulta: sistema para tienda de celulares*','','*Negocio:* '+(f.negocio||''),'*Contacto:* '+(f.nombre||'')+' · '+(f.whatsapp||''),'',
+   '*Módulos:* '+mods.map(m=>m.n+(S.mods[m.id].p=='luego'?' (luego)':'')).join(', '),'',
+   '*Principal problema:* '+(f.problema||'').trim().slice(0,350),'',
+   '(Te envío también mis respuestas completas)'].join('\n')}
+ $('#waSend').href='https://wa.me/'+WA+'?text='+encodeURIComponent(wa);
+ FULL=txt;
  return txt}
-$('#copy').onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$('#okmsg').textContent='Respuestas copiadas. Pégalas en WhatsApp al +51 946 866 424.'}catch(e){const r=document.createRange();r.selectNodeContents($('#sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#okmsg').textContent='Texto seleccionado: cópialo con Ctrl+C o mantén presionado en el celular.'}};
-$('#waSend').addEventListener('click',()=>{summary();$('#okmsg').style.color='';$('#okmsg').textContent='Se abrió WhatsApp con tus respuestas. Solo falta tocar Enviar allí.'});
+function copyText(t){
+ if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).then(()=>true,()=>legacy(t))}
+ return Promise.resolve(legacy(t))}
+function legacy(t){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(ta);
+ ta.focus();ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok}
+function say(m,bad){$('#okmsg').style.color=bad?'var(--acc2)':'';$('#okmsg').textContent=m}
+$('#copy').onclick=()=>{const t=summary();copyText(t).then(ok=>{if(ok)say('Respuestas copiadas. Abre WhatsApp, entra al chat con Julio (+51 946 866 424) y mantén presionado para pegar.');
+ else{const r=document.createRange();r.selectNodeContents($('#sum'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);say('Mantén presionado el texto de arriba y elige Copiar.',1)}})};
+if(navigator.share)$('#share').style.display='';
+$('#share').onclick=()=>{const t=summary();navigator.share({title:'Consulta tienda de celulares',text:t}).then(()=>say('Listo. Si elegiste WhatsApp, envíalo al chat de Julio.')).catch(()=>{})};
+$('#dl').onclick=()=>{const t=summary();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='consulta-'+((S.f.negocio||'tienda').replace(/[^\w-]+/g,'-').toLowerCase())+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);say('Archivo descargado. Puedes adjuntarlo en WhatsApp al +51 946 866 424.')};
+$('#waSend').addEventListener('click',()=>{summary();say(FULL.length>1400?'Se abre WhatsApp con un resumen. Después usa Compartir o Copiar para enviar tus respuestas completas.':'Se abre WhatsApp con tus respuestas. Solo falta tocar Enviar allí.')});
 $('#waAudio').addEventListener('click',()=>{S.f.audio=true;save()});
 $('#waAudio').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Julio, te envío un audio contándote sobre mi tienda de celulares'+(S.f.negocio?' ('+S.f.negocio+')':'')+'.');
 
